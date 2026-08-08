@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Cost Evaluator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Meeting Cost Evaluator</h1>
+            <p>Calculate the cost of your meeting and see if it's worth the time.</p>
+        </header>
+        
+        <main>
+            <section class="card" id="part-a">
+                <h2>1. Meeting Details</h2>
+                <div class="input-group">
+                    <label for="meeting-length">Meeting Length (minutes)</label>
+                    <input type="number" id="meeting-length" min="1" value="60" placeholder="e.g. 60">
+                </div>
+                
+                <div class="people-section">
+                    <h3>Attendees</h3>
+                    <div id="people-list">
+                        <!-- People will be added here -->
+                    </div>
+                    
+                    <div class="add-person-form">
+                        <input type="text" id="new-person-name" placeholder="Name (e.g. Alice)">
+                        <input type="number" id="new-person-cost" placeholder="Hourly Cost ($)" min="0">
+                        <button id="add-person-btn">Add Person</button>
+                    </div>
+                </div>
+
+                <div class="total-cost-container">
+                    <h3>Total Meeting Cost</h3>
+                    <div class="cost-display" id="total-cost">$0.00</div>
+                </div>
+            </section>
+
+            <section class="card" id="part-b">
+                <h2>2. Evaluate Worth</h2>
+                <div class="input-group">
+                    <label for="agenda">One-line Agenda</label>
+                    <input type="text" id="agenda" placeholder="e.g. Discuss Q3 roadmap and feature planning">
+                </div>
+                
+                <div class="actions-group">
+                    <button id="evaluate-btn">Is this meeting worth it?</button>
+                    <button id="save-btn" class="secondary-btn">Save Meeting</button>
+                </div>
+                
+                <div id="evaluation-result" class="hidden">
+                    <h3>Recommendation</h3>
+                    <p id="recommendation-text"></p>
+                </div>
+            </section>
+            
+            <section class="card" id="part-c">
+                <h2>3. Past Meetings</h2>
+                <div id="past-meetings-list">
+                    <!-- Past meetings will be added here -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
